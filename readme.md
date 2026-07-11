@@ -1,27 +1,27 @@
 # UserOrder Application
 
-Spring Boot application for managing users and orders. The project demonstrates basic REST APIs, JPA database access, and event-driven programming using Spring application events.
+Spring Boot application for managing users and orders. The project combines REST endpoints, JPA persistence, mail notifications, and event-driven processing.
 
 ## Tech Stack
 
 - Java 21
-- Spring Boot
+- Spring Boot 4.1.0
 - Spring Web MVC
 - Spring Data JPA
 - SQL Server
 - Lombok
 - Spring Mail
 - Spring Application Events
+- Springdoc OpenAPI / Swagger UI
 
 ## Main Features
 
+- Create a new order
 - Fetch orders by date range
 - Fetch paginated orders
 - Fetch all orders for a specific user
-- Create a new order
-- Publish events when important actions happen
-- Audit event activity through logs
-- Send email notifications after order-related events
+- Publish domain events for audit and mail notifications
+- Expose interactive API documentation with Swagger UI
 
 ## Application Flow
 
@@ -180,6 +180,78 @@ app.mail.from=${MAIL_USERNAME:no-reply@example.com}
 ```
 
 ## API Endpoints
+
+- POST /api/orders
+- GET /api/orders?startDate=yyyy-MM-dd&endDate=yyyy-MM-dd
+- GET /api/orders/paged?page=0&size=5&sortBy=orderDate&direction=asc
+- GET /api/orders/user/{userId}
+
+## Swagger / OpenAPI
+
+Swagger UI is enabled with Springdoc OpenAPI.
+
+For a beginner-friendly walkthrough of Swagger in this project, see [SWAGGER_README.md](SWAGGER_README.md).
+
+After starting the application, open:
+
+```text
+http://localhost:8200/swagger-ui.html
+```
+
+OpenAPI JSON is available at:
+
+```text
+http://localhost:8200/v3/api-docs
+```
+
+OpenAPI YAML is available at:
+
+```text
+http://localhost:8200/v3/api-docs.yaml
+```
+
+Grouped OpenAPI documentation for order APIs is available at:
+
+```text
+http://localhost:8200/v3/api-docs/orders
+```
+
+The project uses the Spring Boot 4 compatible springdoc dependency:
+
+```xml
+<dependency>
+    <groupId>org.springdoc</groupId>
+    <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+    <version>3.0.0</version>
+</dependency>
+```
+
+Swagger metadata and API information are configured in:
+
+```text
+src/main/java/com/order/product/UserOrder/config/OpenApiConfig.java
+```
+
+The Swagger document is customized with:
+
+- API title, description, version, contact, and license
+- Local development server URL
+- Orders API tag
+- Orders API group
+- Request and response examples
+- Error response examples
+- Collapsed operations by default
+- Request duration display
+- Swagger UI search/filter box
+
+Controller operations and DTO schemas are documented with Swagger annotations such as:
+
+- `@Tag`
+- `@Operation`
+- `@ApiResponse`
+- `@ExampleObject`
+- `@Parameter`
+- `@Schema`
 
 ### Create Order
 
